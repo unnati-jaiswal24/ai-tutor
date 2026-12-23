@@ -1,12 +1,110 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, ArrowUpRight, BookOpenCheck, CheckCircle2, FileSearch, Image as ImageIcon, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowRight, BookOpenCheck, FileSearch, Image as ImageIcon, ShieldCheck } from 'lucide-react'
 import Navbar from './components/Navbar'
 import PreviewCard from './components/PreviewCard'
 import StudySpace from './components/StudySpace'
 import { brand, features, visuals } from './data'
 
-function RibbonBackdrop(){return <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden"><div className="absolute -right-[26%] -top-[112%] h-[950px] w-[1000px] rotate-[-30deg] rounded-[50%] border-[140px] border-[#6f8eb2]/[.19] blur-[2px]"/><div className="absolute -right-[17%] -top-[105%] h-[920px] w-[980px] rotate-[-30deg] rounded-[50%] border-[85px] border-[#c0d2e8]/[.12]"/><div className="absolute -right-[12%] -top-[94%] h-[860px] w-[880px] rotate-[-30deg] rounded-[50%] border-[38px] border-[#a1b9d4]/[.14]"/></div>}
-function PhotoStrip(){return <section aria-label="Explore science illustrations" className="overflow-hidden border-b border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-slate-950"><div className="marquee-track flex w-max gap-4">{[...visuals,...visuals].map((item,i)=><div key={i} className="group relative h-32 w-56 shrink-0 overflow-hidden rounded-2xl border border-slate-100 bg-[#eef5ff] sm:h-40 sm:w-72"><img src={item.path} alt={item.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105"/><span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-navy">{item.title}</span></div>)}</div></section>}
-function Features(){const icons=[FileSearch,BookOpenCheck,ImageIcon,ShieldCheck];return <section id="features" className="bg-white py-24 dark:bg-slate-950"><div className="mx-auto max-w-7xl px-5 md:px-10"><p className="eyebrow">A BETTER WAY TO LEARN</p><div className="mb-12 mt-4 flex flex-wrap items-end justify-between gap-6"><h2 className="max-w-3xl text-4xl font-black leading-[1.12] tracking-[-.055em] text-navy dark:text-white sm:text-6xl">From reading pages <br/>to <span className="text-[#7396c4]">real understanding.</span></h2><p className="max-w-xs text-sm leading-7 text-slate-500 dark:text-slate-300">Designed for curious students who want more than a quick answer.</p></div><div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">{features.map((feature,i)=>{const Icon=icons[i];return <article key={feature.number} className="group rounded-[20px] border border-slate-200 bg-[#fafcff] p-7 transition hover:-translate-y-1 hover:border-[#adc5e4] hover:shadow-soft dark:border-slate-700 dark:bg-slate-900"><div className="mb-12 flex items-start justify-between"><span className="grid h-12 w-12 place-items-center rounded-xl bg-[#e6effb] text-navy"><Icon size={22}/></span><span className="text-sm font-bold text-slate-400">{feature.number}</span></div><h3 className="text-xl font-extrabold tracking-tight text-navy dark:text-white">{feature.title}</h3><p className="mt-3 text-sm leading-7 text-slate-500 dark:text-slate-300">{feature.text}</p><ArrowUpRight className="mt-7 text-[#8aa7cd] transition group-hover:translate-x-1 group-hover:-translate-y-1" size={20}/></article>})}</div></div></section>}
-function Process(){return <section id="how-it-works" className="border-t border-slate-200 bg-[#f8fbff] py-20 dark:border-slate-800 dark:bg-slate-900"><div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:grid-cols-2 md:px-10"><div><p className="eyebrow">SIMPLE BY DESIGN</p><h2 className="mt-4 text-4xl font-black tracking-[-.05em] text-navy dark:text-white sm:text-5xl">Your textbook,<br/>now a conversation.</h2><p className="mt-5 max-w-md leading-8 text-slate-500 dark:text-slate-300">The tutor searches the document first, then explains what it finds. When a diagram adds clarity, it appears right alongside the answer.</p><a href="#study" className="mt-7 inline-flex items-center gap-2 font-bold text-navy underline underline-offset-4 dark:text-softblue">Try the study space <ArrowRight size={18}/></a></div><div className="space-y-3">{[['01','Upload your PDF','We extract the text and make it searchable.'],['02','Ask a question','We retrieve the most relevant passages.'],['03','Get a grounded answer','See the explanation, page sources and one relevant diagram (if available).']].map(x=><div key={x[0]} className="flex gap-5 rounded-2xl border border-[#e3ebf4] bg-white p-5 dark:border-slate-700 dark:bg-slate-800"><span className="text-xl font-black text-[#86a5d1]">{x[0]}</span><div><h3 className="font-extrabold text-navy dark:text-white">{x[1]}</h3><p className="mt-1 text-sm text-slate-500 dark:text-slate-300">{x[2]}</p></div><CheckCircle2 className="ml-auto shrink-0 text-sage" size={18}/></div>)}</div></div></section>}
-export default function App(){const [dark,setDark]=useState(()=>window.localStorage.getItem('lumalearn-theme')==='dark');useEffect(()=>{document.documentElement.classList.toggle('dark',dark);window.localStorage.setItem('lumalearn-theme',dark?'dark':'light')},[dark]);const onStart=()=>document.getElementById('study')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return <><Navbar dark={dark} setDark={setDark} onStart={onStart}/><main><section id="home" className="relative isolate overflow-hidden bg-navy py-20 text-white md:py-28"><RibbonBackdrop/><div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-10 lg:grid-cols-[1.05fr_.95fr]"><div className="animate-appear"><p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.26em] text-[#bdd2ed]"><span className="h-2 w-2 rounded-full bg-[#9cb9e3]"/>{brand.eyebrow}</p><h1 className="mt-9 text-[clamp(3.4rem,6.2vw,6.8rem)] font-black uppercase leading-[.98] tracking-[-.075em]">{brand.headline[0]}<br/><span className="text-[#a8c1e1]">{brand.headline[1]}</span></h1><p className="mt-7 max-w-lg text-base leading-8 text-[#c4d1e2] md:text-lg">{brand.description}</p><button onClick={onStart} className="mt-10 inline-flex items-center gap-3 rounded-xl bg-white px-7 py-4 text-sm font-extrabold text-navy transition hover:-translate-y-1 hover:bg-[#e9f2ff]">{brand.cta}<ArrowRight size={18}/></button><div className="mt-11 flex flex-wrap gap-6 text-xs font-semibold text-[#b7c9e0]"><span className="flex items-center gap-2"><CheckCircle2 size={16}/> Source-backed</span><span className="flex items-center gap-2"><CheckCircle2 size={16}/> Local & private</span><span className="flex items-center gap-2"><CheckCircle2 size={16}/> Free models</span></div></div><div className="animate-appear lg:justify-self-end" style={{animationDelay:'.14s'}}><PreviewCard/></div></div></section><PhotoStrip/><Features/><Process/><StudySpace/><section id="about" className="bg-navy py-20 text-white"><div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center md:px-10"><div><p className="text-xs font-bold tracking-[.2em] text-softblue">LEARN WITH CLARITY</p><h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">The answers are in your chapter.</h2><p className="mt-3 text-sm text-slate-300">AI Tutor uses retrieval-augmented generation to find and explain them.</p></div><button onClick={onStart} className="inline-flex shrink-0 items-center gap-3 rounded-xl bg-white px-6 py-4 font-extrabold text-navy">Get started <ArrowUpRight size={19}/></button></div></section></main><footer className="bg-[#0b172b] px-5 py-6 text-center text-xs text-slate-400">© 2026 LumaLearn AI Tutor • Built for learning, powered by your own chapter.</footer></>}
+function Hero({ onStart }) {
+  return <section id="home" className="hero-section overflow-hidden">
+    <div className="site-container grid min-h-[min(690px,calc(100svh-76px))] items-center gap-8 pt-14 lg:grid-cols-[.95fr_1.05fr] lg:pt-0">
+      <div className="animate-appear pb-4 lg:py-20">
+        <h1 className="hero-title">Study smarter.<span>Understand deeper.</span></h1>
+        <p className="mt-6 max-w-[510px] text-lg leading-[1.8] text-gray-700 dark:text-slate-300">{brand.description}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <button onClick={onStart} className="button-primary">Get started <ArrowRight size={18}/></button>
+          <a href="#how-it-works" className="button-outline">How it works</a>
+        </div>
+      </div>
+      <div className="hero-photo animate-appear self-end" style={{animationDelay: '.13s'}}>
+        <img src="/media/study-hero.webp" alt="Two students studying together with a book and laptop" width="1100" height="900" fetchPriority="high"/>
+      </div>
+    </div>
+  </section>
+}
+
+function Features() {
+  const icons = [FileSearch, BookOpenCheck, ImageIcon, ShieldCheck]
+  return <section id="features" className="section-space bg-white dark:bg-slate-950">
+    <div className="site-container">
+      <div className="section-heading text-center">
+        <p className="eyebrow">Our features</p>
+        <h2>From reading pages to<br className="hidden sm:block"/> real understanding.</h2>
+        <div className="heading-line mx-auto"/>
+      </div>
+      <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+        {features.map((feature, i) => {
+          const Icon = icons[i]
+          return <article key={feature.title} className="feature-card group">
+            <span className="icon-box mx-auto"><Icon size={27} strokeWidth={1.8}/></span>
+            <h3 className="mt-6 text-lg font-extrabold tracking-tight text-navy dark:text-white">{feature.title}</h3>
+            <p className="mt-3 text-sm leading-7 text-gray-600 dark:text-slate-300">{feature.text}</p>
+          </article>
+        })}
+      </div>
+    </div>
+  </section>
+}
+
+function About() {
+  return <section id="about" className="section-space lavender-section">
+    <div className="site-container grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div className="about-collage">
+        <img src="/media/study-collage.webp" alt="Students learning independently, collaborating on a laptop and taking handwritten notes" width="1100" height="820" loading="lazy"/>
+      </div>
+      <div className="section-heading">
+        <p className="eyebrow">About us</p>
+        <h2>Your textbook,<br/>now a conversation.</h2>
+        <div className="heading-line"/>
+        <p className="mt-7 leading-8 text-gray-700 dark:text-slate-300">LumaLearn is a friendly AI tutor for curious students who want to understand their study material, not just memorize it. Upload your own chapter and ask questions in a space built for learning.</p>
+        <p className="mt-4 leading-8 text-gray-700 dark:text-slate-300">Our tutor searches your document before answering, connects explanations to source pages, and shows a relevant science diagram when it helps. It runs with local Ollama models and requires no paid API.</p>
+      </div>
+    </div>
+  </section>
+}
+
+function Process() {
+  const steps = [['Upload your PDF', 'We extract the text and make it searchable.'], ['Ask a question', 'We retrieve the most relevant passages.'], ['Get a grounded answer', 'See an explanation, page sources and one relevant diagram when available.']]
+  return <section id="how-it-works" className="section-space bg-white dark:bg-slate-950">
+    <div className="site-container">
+      <div className="section-heading text-center"><p className="eyebrow">How it works</p><h2>Three steps to clarity.</h2><div className="heading-line mx-auto"/></div>
+      <div className="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+        <div className="space-y-4">
+          {steps.map(([title, description], i) => <div key={title} className="surface-card flex items-center gap-5 p-5"><span className="icon-box shrink-0 text-lg font-bold">{i + 1}</span><div><h3 className="font-extrabold text-navy dark:text-white">{title}</h3><p className="mt-1 text-sm leading-6 text-gray-600 dark:text-slate-300">{description}</p></div></div>)}
+          <a href="#study" className="button-primary mt-4">Try the study space <ArrowRight size={18}/></a>
+        </div>
+        <PreviewCard/>
+      </div>
+    </div>
+  </section>
+}
+function DiagramGallery() {
+  const [paused, setPaused] = useState(false)
+  return <section aria-label="Science illustrations" className="overflow-hidden border-y border-purple-100 bg-white py-6 dark:border-slate-800 dark:bg-slate-950">
+    <div className="site-container mb-4 flex items-center justify-between gap-4"><div className="flex items-center gap-2 text-sm font-semibold text-gray-600 dark:text-slate-300"><ImageIcon size={17}/> Science diagrams</div><button onClick={() => setPaused(!paused)} className="text-sm font-semibold text-primary dark:text-[#cbb8ed]" aria-pressed={paused}>{paused ? "Play gallery" : "Pause gallery"}</button></div>
+    <div className="overflow-hidden"><div className="gallery-track flex w-max gap-4 pb-2" style={{animationPlayState: paused ? "paused" : undefined}}>
+      {[...visuals, ...visuals].map((item, i) => <figure key={item.path + i} aria-hidden={i >= visuals.length ? true : undefined} className="surface-card w-56 shrink-0 overflow-hidden sm:w-64"><img src={item.path} alt={item.title} className="h-32 w-full object-cover"/><figcaption className="px-4 py-3 text-sm font-semibold text-navy dark:text-white">{item.title}</figcaption></figure>)}
+    </div></div>
+  </section>
+}
+
+export default function App() {
+  const [dark, setDark] = useState(() => window.localStorage.getItem('lumalearn-theme') === 'dark')
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark)
+    window.localStorage.setItem('lumalearn-theme', dark ? 'dark' : 'light')
+  }, [dark])
+  const onStart = () => document.getElementById('study')?.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})
+  return <>
+    <Navbar dark={dark} setDark={setDark} onStart={onStart}/>
+    <main>
+      <Hero onStart={onStart}/>
+      <Features/>
+      <About/>
+      <Process/>
+      <DiagramGallery/>
+      <StudySpace/>
+    </main>
+    <footer className="border-t border-purple-100 bg-white py-8 text-center text-sm text-gray-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">© 2026 LumaLearn AI Tutor · Built for learning, powered by your own chapter.</footer>
+  </>
+}

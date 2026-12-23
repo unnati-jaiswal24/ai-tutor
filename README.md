@@ -146,9 +146,13 @@ python -m scripts.eval /path/to/Sound.pdf
 - An LLM answer passing the similarity gate is **not proof** that every sentence is grounded. Human evaluation is still needed.
 - For production use add rate limiting, upload lifecycle management, content security headers, and stricter isolation of untrusted documents.
 
-## Suggested 2–4 minute demo
+## Demo video
 
-0:00 architecture and files; 0:20 upload `Sound.pdf`, show chunk count; 0:50 ask about bell, human voice and compressions; 2:00 demonstrate an unrelated question and prompt injection refusal; 2:40 show evaluation numbers obtained on your machine and explain an actual threshold choice; 3:20 mention no OCR and the next improvement. **A video is not included in the repo and must be recorded after running the app.**
+[Watch the AI Tutor project demonstration on Google Drive](https://drive.google.com/file/d/193LNeu21E-9IH8FPDMQoy6MkOMVRIUbn/view?usp=sharing)
+
+### Demo walkthrough
+
+0:00 architecture and files; 0:20 upload `Sound.pdf`, show chunk count; 0:50 ask about bell, human voice and compressions; 2:00 demonstrate an unrelated question and prompt injection refusal; 2:40 show evaluation numbers obtained on your machine and explain an actual threshold choice; 3:20 mention no OCR and the next improvement.
 
 See [understanding.md](understanding.md) for beginner-friendly reasoning and design tradeoffs.
 

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "img_001",
+    "filename": "school-bell.svg",
+    "title": "School Bell Vibration",
+    "keywords": [
+      "bell",
+      "school bell",
+      "vibration",
+      "ringing"
+    ],
+    "description": "An illustrated school bell with vibration waves radiating from the bell."
+  },
+  {
+    "id": "img_002",
+    "filename": "rubber-band.svg",
+    "title": "Stretched Rubber Band Vibration",
+    "keywords": [
+      "rubber band",
+      "pluck",
+      "stretched",
+      "vibrate"
+    ],
+    "description": "A stretched rubber band between two supports, showing the vibrating motion of the plucked band."
+  },
+  {
+    "id": "img_003",
+    "filename": "vocal-cords.svg",
+    "title": "Human Vocal Cords",
+    "keywords": [
+      "vocal cords",
+      "human voice",
+      "larynx",
+      "voice"
+    ],
+    "description": "Simplified diagram of the vocal cords inside the voice box and airflow producing voice."
+  },
+  {
+    "id": "img_004",
+    "filename": "instruments.svg",
+    "title": "Musical Instruments and Vibration",
+    "keywords": [
+      "musical instruments",
+      "drum",
+      "sitar",
+      "string",
+      "membrane"
+    ],
+    "description": "Comparison of string vibration and a drum membrane vibrating to create musical sounds."
+  },
+  {
+    "id": "img_005",
+    "filename": "compression.svg",
+    "title": "Compression and Rarefaction",
+    "keywords": [
+      "compression",
+      "rarefaction",
+      "longitudinal wave",
+      "pressure"
+    ],
+    "description": "Alternating dense and sparse air particle regions forming compressions and rarefactions of a sound wave."
+  },
+  {
+    "id": "img_006",
+    "filename": "reflection.svg",
+    "title": "Reflection of Sound",
+    "keywords": [
+      "reflection",
+      "echo",
+      "sound reflection",
+      "reflected"
+    ],
+    "description": "Incident sound ray bouncing from a flat hard surface at a matching angle, producing reflected sound."
+  }
+]

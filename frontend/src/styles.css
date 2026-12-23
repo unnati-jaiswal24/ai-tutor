@@ -1,0 +1,6 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{font-family:Inter,system-ui,sans-serif;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}body{margin:0}button,a,input{outline-offset:3px}
+@layer components{.eyebrow{@apply text-[11px] font-extrabold uppercase tracking-[.25em] text-[#789ac8]}}
+.marquee-track{animation:marquee 38s linear infinite}.marquee-track:hover{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.marquee-track{animation:none!important}}

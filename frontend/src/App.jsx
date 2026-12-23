@@ -78,12 +78,26 @@ function Process() {
     </div>
   </section>
 }
+function GalleryImage({ item }) {
+  const [failed, setFailed] = useState(false)
+  return <div className="flex h-32 w-full items-center justify-center bg-[#f6f2fb]">
+    {failed ? (
+      <div role="img" aria-label={item.title + ' diagram unavailable'} className="flex flex-col items-center gap-2 px-3 text-center text-sm font-semibold text-[#7254a6]">
+        <ImageIcon size={26} aria-hidden="true"/>
+        <span>Diagram unavailable</span>
+      </div>
+    ) : (
+      <img src={item.path} alt={item.title} onError={() => setFailed(true)} className="block h-full w-full object-contain"/>
+    )}
+  </div>
+}
+
 function DiagramGallery() {
   const [paused, setPaused] = useState(false)
   return <section aria-label="Science illustrations" className="overflow-hidden border-y border-purple-100 bg-white py-6 dark:border-slate-800 dark:bg-slate-950">
     <div className="site-container mb-4 flex items-center justify-between gap-4"><div className="flex items-center gap-2 text-sm font-semibold text-gray-600 dark:text-slate-300"><ImageIcon size={17}/> Science diagrams</div><button onClick={() => setPaused(!paused)} className="text-sm font-semibold text-primary dark:text-[#cbb8ed]" aria-pressed={paused}>{paused ? "Play gallery" : "Pause gallery"}</button></div>
     <div className="overflow-hidden"><div className="gallery-track flex w-max gap-4 pb-2" style={{animationPlayState: paused ? "paused" : undefined}}>
-      {[...visuals, ...visuals].map((item, i) => <figure key={item.path + i} aria-hidden={i >= visuals.length ? true : undefined} className="surface-card w-56 shrink-0 overflow-hidden sm:w-64"><img src={item.path} alt={item.title} className="h-32 w-full object-cover"/><figcaption className="px-4 py-3 text-sm font-semibold text-navy dark:text-white">{item.title}</figcaption></figure>)}
+      {[...visuals, ...visuals].map((item, i) => <figure key={item.path + i} aria-hidden={i >= visuals.length ? true : undefined} className="surface-card w-56 shrink-0 overflow-hidden sm:w-64"><GalleryImage item={item}/><figcaption className="px-4 py-3 text-sm font-semibold text-navy dark:text-white">{item.title}</figcaption></figure>)}
     </div></div>
   </section>
 }

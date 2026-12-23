@@ -32,3 +32,25 @@ def test_injection_refusal_skips_model(monkeypatch):
 
 def test_no_image_on_refusal():
     assert images.pick_image("hello","refusal",[],np.zeros((0,2)),False) is None
+
+
+def test_supplied_diagrams_present():
+    items = images.load_images()
+    assert len(items) == 6
+    assert all(item["filename"].endswith(".webp") for item in items)
+    assert {item["id"] for item in items} == {f"img_{n:03d}" for n in range(1, 7)}
+
+
+def test_keyword_match_uses_word_boundaries():
+    assert images.keyword_match("bell", "School BELL rings.")
+    assert not images.keyword_match("bell", "belligerent")
+    assert images.keyword_match("vocal cords", "The vocal   cords vibrate.")
+
+
+def test_question_keyword_prefers_musical_instruments(monkeypatch):
+    items = images.load_images()
+    monkeypatch.setattr(images.llm, "embed", lambda texts: np.array([[1.0, 0.0], [1.0, 0.0]]))
+    equal_vectors = np.tile([0.8, 0.6], (len(items), 1))
+    chosen = images.pick_image("How does a flute produce sound?", "Air vibrates in the flute.", items, equal_vectors)
+    assert chosen["id"] == "img_004"
+    assert chosen["url"].endswith("MusicalInstrumentsVibrationChart.webp")

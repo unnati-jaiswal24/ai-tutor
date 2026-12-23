@@ -1,75 +1,88 @@
 [
   {
     "id": "img_001",
-    "filename": "school-bell.svg",
+    "filename": "SchoolBellVibration.webp",
     "title": "School Bell Vibration",
     "keywords": [
-      "bell",
       "school bell",
-      "vibration",
-      "ringing"
+      "bell",
+      "ringing",
+      "struck bell"
     ],
-    "description": "An illustrated school bell with vibration waves radiating from the bell."
+    "description": "A hammer striking a suspended school bell; labelled vibration of the bell and outward sound waves."
   },
   {
     "id": "img_002",
-    "filename": "rubber-band.svg",
+    "filename": "VibrationOfRubberBand.webp",
     "title": "Stretched Rubber Band Vibration",
     "keywords": [
       "rubber band",
+      "stretched rubber band",
       "pluck",
-      "stretched",
-      "vibrate"
+      "plucking"
     ],
-    "description": "A stretched rubber band between two supports, showing the vibrating motion of the plucked band."
+    "description": "A hand plucking a stretched rubber band; labelled back-and-forth motion, showing that vibration produces sound."
   },
   {
     "id": "img_003",
-    "filename": "vocal-cords.svg",
+    "filename": "VocalCordsDiagram.webp",
     "title": "Human Vocal Cords",
     "keywords": [
       "vocal cords",
+      "vocal folds",
       "human voice",
       "larynx",
-      "voice"
+      "voice box",
+      "air from lungs"
     ],
-    "description": "Simplified diagram of the vocal cords inside the voice box and airflow producing voice."
+    "description": "Labelled vocal cords with air flowing upwards from the lungs and vibrating air passing between the folds."
   },
   {
     "id": "img_004",
-    "filename": "instruments.svg",
-    "title": "Musical Instruments and Vibration",
+    "filename": "MusicalInstrumentsVibrationChart.webp",
+    "title": "Musical Instruments Vibration Chart",
     "keywords": [
       "musical instruments",
-      "drum",
+      "instrument",
       "sitar",
-      "string",
-      "membrane"
+      "flute",
+      "drum",
+      "guitar",
+      "vibrating strings",
+      "vibrating air",
+      "vibrating membrane"
     ],
-    "description": "Comparison of string vibration and a drum membrane vibrating to create musical sounds."
+    "description": "Three-panel musical instrument vibration chart: sitar with vibrating strings, flute with vibrating air, and drum with vibrating membrane. A guitar is another string instrument, but is not pictured."
   },
   {
     "id": "img_005",
-    "filename": "compression.svg",
+    "filename": "CompressionAndRefraction.webp",
     "title": "Compression and Rarefaction",
     "keywords": [
       "compression",
       "rarefaction",
+      "compressions",
+      "rarefactions",
       "longitudinal wave",
-      "pressure"
+      "tuning fork",
+      "sound propagation",
+      "sound wave"
     ],
-    "description": "Alternating dense and sparse air particle regions forming compressions and rarefactions of a sound wave."
+    "description": "Tuning fork creating a sound wave, with compression (C), rarefaction (R), and direction of wave propagation labelled. The diagram illustrates alternating dense and sparse regions schematically."
   },
   {
     "id": "img_006",
-    "filename": "reflection.svg",
-    "title": "Reflection of Sound",
+    "filename": "ReflectionOfSound.webp",
+    "title": "Reflection of Sound Experiment",
     "keywords": [
+      "reflection of sound",
       "reflection",
       "echo",
-      "sound reflection",
-      "reflected"
+      "reflected sound",
+      "incident sound",
+      "hard surface",
+      "cardboard tube"
     ],
-    "description": "Incident sound ray bouncing from a flat hard surface at a matching angle, producing reflected sound."
+    "description": "Experiment demonstrating reflection of sound with two cardboard tubes, stopwatch, listener, hard plywood reflecting surface and soft wood background. Incident and reflected angles i and r are labelled."
   }
 ]

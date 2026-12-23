@@ -52,11 +52,11 @@ A similarity of 0.45 is **a configurable starting guess**. We must calculate rea
 
 ## 6. How does a picture get selected?
 
-Images aren't understood visually by the embedder. Instead, we write accurate metadata for every illustration: `title + keywords + description`. This is embedded once. For a grounded answer, image scoring is 60% similarity to the question plus 40% similarity to the answer, with a small keyword tie-breaker (capped at 0.06).
+Images aren't understood visually by the embedder. Instead, we write accurate metadata for every illustration: `title + keywords + description`. This is embedded once. For a grounded answer, image scoring is 60% similarity to the question plus 40% similarity to the answer, with a small whole-word/phrase tie-breaker (0.04 if a question keyword matches and 0.02 if an answer keyword matches, capped at 0.06).
 
 Only the top candidate is returned, and only above `IMG_MIN_SIM` (default 0.50). If the chapter has no answer or no picture is confidently relevant, the answer has **no image**. This is intentional; showing the wrong visual is worse than showing none.
 
-The two PDFs mention six specific PNG diagrams in a separate Sound folder. Those PNGs were **not attached here**; the repo includes six independently drawn SVG equivalents whose metadata reflects the pictured content. The real source PNGs should replace them for faithful submission if permitted.
+The six supplied diagrams from the Sound folder are now stored as optimized WebP images with metadata describing the actual visuals. The landing page's decorative SVG gallery remains independent. In tutor chat, students can select the image or Enlarge link to open the full diagram.
 
 ## 7. What happens in the browser?
 
@@ -85,7 +85,7 @@ Run `python -m scripts.chunk_experiment /path/to/Sound.pdf` for chunk counts at 
 
 Run `python -m scripts.calibrate /path/to/Sound.pdf` to compare best cosine scores for five in-chapter and five unrelated questions. Suggested cut-off is midway between the weakest in-chapter and strongest unrelated question **only if the score groups are separated**.
 
-Run `python -m scripts.eval /path/to/Sound.pdf` against 22 test cases and record answer and diagram performance. For each adjustment, change one setting and remeasure. **No real test results are claimed** because the chapter and Ollama runtime were not provided together here. Synthetic fake-mode output is not evidence of quality.
+Run `python -m scripts.eval /path/to/Sound.pdf` against 22 test cases and record answer and diagram performance. For each adjustment, change one setting and remeasure. **No real test results are claimed** because the Ollama runtime was not available for real model evaluation. Synthetic fake-mode output is not evidence of quality.
 
 ## 10. Interview-ready explanation
 
